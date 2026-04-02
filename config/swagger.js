@@ -8,7 +8,14 @@ const options = {
       version: '1.0.0',
       description: 'Finance Data Processing and Access Control Backend API',
     },
-    servers: [{ url: 'http://localhost:3000/api' }],
+    // servers: [{ url: 'http://localhost:3000/api' }],
+    servers: [
+  {
+    url: process.env.NODE_ENV === 'production'
+      ? 'https://finance-backend-2kux.onrender.com/api'
+      : 'http://localhost:3000/api',
+  },
+],
     components: {
       securitySchemes: {
         bearerAuth: {
