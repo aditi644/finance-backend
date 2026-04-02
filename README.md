@@ -96,7 +96,7 @@ cd finance-backend
 npm install
 
 
-# 4. Start the server
+# 3. Start the server
 npm run dev
 ```
 
