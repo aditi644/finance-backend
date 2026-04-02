@@ -3,6 +3,7 @@ const express = require('express');
 const swaggerUi = require('swagger-ui-express');
 const swaggerSpec = require('../config/swagger');
 const connectDB = require('../config/db');
+const cors = require('cors');
 
 const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes');
@@ -12,6 +13,7 @@ const dashboardRoutes = require('./routes/dashboardRoutes');
 const app = express();
 
 // ── Body parsing ──────────────────────────────────────────────
+app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
